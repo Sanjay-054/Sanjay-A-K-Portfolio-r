@@ -1,0 +1,417 @@
+/* === Reset & Base Styles === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7f6;
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* === Cleaned Header & Navigation Core === */
+header {
+  background-color: #222;
+  color: #fff;
+  position: relative;
+  z-index: 1030; /* Aligned seamlessly with Bootstrap sticky limits */
+  padding: 0.5rem 0;
+}
+
+header a {
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+header a:hover {
+  color: #007bff;
+}
+
+header a.active {
+  color: #007bff !important;
+  font-weight: 700;
+}
+
+/* === Utility Text Overrides === */
+.uppercase {
+  text-transform: uppercase;
+}
+.tracking-wider {
+  letter-spacing: 1px;
+}
+
+/* === Toggle Button Style === */
+#themeToggle {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+#themeToggle:hover { 
+  background: rgba(255, 255, 255, 0.2); 
+}
+
+/* === Main Layout === */
+main {
+  position: relative;
+  z-index: 2;
+}
+
+/* === About / Home Page === */
+.profile-pic {
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.profile-pic:hover {
+  transform: scale(1.03);
+}
+
+/* === Skills Section === */
+.skills-container {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.skill {
+  margin-bottom: 20px;
+}
+
+.skill span {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.progress-bar {
+  background-color: #ddd;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 20px;
+}
+
+.progress {
+  height: 100%;
+  width: 0;
+  background-color: #007bff;
+  border-radius: 20px;
+  transition: width 1s ease-in-out;
+}
+
+/* === Project & Certification Shared Grid Layout === */
+.project-section,
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 1.5rem 0;
+}
+
+/* Card System with Glassmorphism Base Styles */
+.project-card,
+.cert-card,
+.timeline-content,
+.contact-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card, .cert-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-card:hover,
+.cert-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.project-card h2,
+.project-card h5,
+.cert-card h5 {
+  margin-bottom: 0.75rem;
+  color: #007bff;
+  font-size: 1.4rem;
+}
+
+.project-card p,
+.cert-card p {
+  font-size: 1rem;
+  color: #555;
+  margin-top: 10px;
+}
+
+.project-card img,
+.cert-card img {
+  display: block;
+  margin: 0 auto 15px auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 140px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* Technology Badges inside Project Cards */
+.project-card .skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.project-card .tag {
+  background: #e6f2ff;
+  color: #007bff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* === Experience Section === */
+.experience-section {
+  padding: 2rem 0;
+  max-width: 900px;
+  margin: auto;
+}
+
+.timeline {
+  position: relative;
+  margin: 2rem 0;
+  padding-left: 35px; 
+  border-left: 3px solid #007bff;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+  padding-left: 20px;
+}
+
+.timeline-icon {
+  position: absolute;
+  left: -46.5px; 
+  top: 5px;
+  width: 20px;
+  height: 20px;
+  background: #007bff;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+  z-index: 3;
+}
+
+/* === Contact Section === */
+.contact-section {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.contact-icon {
+  font-size: 1.6rem;
+}
+
+.contact-card a {
+  color: #222;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Social Icon Colors */
+.fa-envelope { color: #d93025; }
+.fa-phone-alt { color: #28a745; }
+.fa-github { color: #333; }
+.fa-instagram { color: #e1306c; }
+.fa-linkedin { color: #0077b5; }
+
+/* Contact Message Form */
+.contact-form {
+  max-width: 500px;
+  margin: 40px auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  width: 100%;
+}
+
+.contact-form button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #007bff;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+  background: #0056b3;
+}
+
+/* === Background Canvas Framework === */
+#bg-canvas { 
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%; 
+  z-index: 0; 
+  pointer-events: none; 
+}
+
+/* === Text Typing Simulation Component === */
+#typewriter {
+  font-weight: bold;
+  color: #007bff;
+  border-right: 2px solid #007bff;
+  padding-right: 5px;
+}
+
+/* ==========================================================================
+   DARK THEME MATRIX ENGINE
+   ========================================================================== */
+body.dark {
+  background-color: #121212;
+  color: #f8f9fa;
+}
+
+body.dark header { 
+  background-color: #1a1a1a; 
+}
+
+/* Fixes Mobile Slideout Menu visibility bugs in dark mode */
+body.dark .offcanvas {
+  background-color: #1a1a1a !important;
+  color: #f8f9fa !important;
+}
+
+body.dark .offcanvas-body a {
+  color: #e0e0e0 !important;
+}
+
+body.dark .offcanvas-body a.active {
+  color: #66b2ff !important;
+}
+
+body.dark .offcanvas .btn-close {
+  filter: invert(1);
+}
+
+/* Card Dark Theme Visibility Matrix overrides */
+body.dark .project-card,
+body.dark .cert-card,
+body.dark .timeline-content,
+body.dark .contact-card {
+  background: rgba(30, 30, 30, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.dark .project-card h2,
+body.dark .project-card h5,
+body.dark .cert-card h2,
+body.dark .cert-card h5 {
+  color: #3399ff;
+}
+
+body.dark .project-card p,
+body.dark .cert-card p,
+body.dark .timeline-content p,
+body.dark .timeline-content span,
+body.dark .contact-card a {
+  color: #e0e0e0;
+}
+
+body.dark .project-card .tag {
+  background: #2a4466;
+  color: #66b2ff;
+}
+
+body.dark .timeline { 
+  border-left: 3px solid #66aaff; 
+}
+
+body.dark .timeline-icon { 
+  background: #66aaff; 
+  border: 3px solid #121212; 
+  box-shadow: 0 0 0 3px rgba(102, 170, 255, 0.2);
+}
+
+body.dark .progress-bar { 
+  background-color: #333; 
+}
+
+body.dark .contact-form input,
+body.dark .contact-form textarea {
+  background: #222;
+  color: #fff;
+  border: 1px solid #444;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINT QUERY HOOKS
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Layout Grid Breakdowns */
+  .project-section,
+  .cert-grid {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  /* Responsive Timeline Track Realignment System */
+  .timeline { 
+    margin-left: 15px;
+    padding-left: 30px;
+  }
+  
+  .timeline-icon { 
+    left: -41.5px; 
+  }
+}
